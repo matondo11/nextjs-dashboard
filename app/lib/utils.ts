@@ -1,5 +1,10 @@
 import { Revenue } from './definitions';
 
+/**
+ * @summary Formatador de valor para uma moeda corrente 
+ * @param amount {number}  
+ * @returns retorna o valor formatado em USD 
+ */
 export const formatCurrency = (amount: number) => {
   return (amount / 100).toLocaleString('en-US', {
     style: 'currency',
@@ -7,6 +12,13 @@ export const formatCurrency = (amount: number) => {
   });
 };
 
+
+/** 
+ * @summary Formatador de Data 
+ * @param date {String}
+ * @param locale {String} 
+ * @returns retorna uma data formatada de uma regiao
+ */
 export const formatDateToLocal = (
   dateStr: string,
   locale: string = 'en-US',
@@ -35,6 +47,13 @@ export const generateYAxis = (revenue: Revenue[]) => {
   return { yAxisLabels, topLabel };
 };
 
+
+/**
+ * 
+ * @param currentPage {number}
+ * @param totalPages {number}
+ * @returns retorna paginacao gerada
+ */
 export const generatePagination = (currentPage: number, totalPages: number) => {
   // If the total number of pages is 7 or less,
   // display all pages without any ellipsis.
